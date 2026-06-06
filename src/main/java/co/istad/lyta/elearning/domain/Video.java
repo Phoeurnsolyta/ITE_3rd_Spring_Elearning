@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,6 +28,11 @@ public class Video {
     private String title;
     private String youtube;
 
-    private Integer courseId;
+
+    @ManyToOne
+    private Course course;
+
+    @OneToMany(mappedBy = "video")
+    private List<Comment> comments;
 
 }

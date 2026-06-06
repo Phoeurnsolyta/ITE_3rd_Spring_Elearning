@@ -28,7 +28,10 @@ public class Enrollment {
     private String paymentMethod;
     private Boolean paymentStatus;
 
-    private Integer courseId;
 
-    private String studentId;
+    @ManyToOne
+    private StudentProfile studentProfile;
+
+    @ManyToOne
+    private Course course;
 }

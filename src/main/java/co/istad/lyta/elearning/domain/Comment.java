@@ -24,7 +24,11 @@ public class Comment {
 
     private Boolean isDeleted;
     private String text;
-    private Integer parentId;
-    private Integer videoId;
+
+    @ManyToOne
+    private Course course;
+
+    @ManyToOne
+    private Video video;
 
 }

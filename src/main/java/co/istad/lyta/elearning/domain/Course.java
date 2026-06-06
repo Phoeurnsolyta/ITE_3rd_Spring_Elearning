@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -19,6 +20,7 @@ public class Course {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column (nullable = false)
     private Integer id;
+
 
     private Integer countRating;
 
@@ -41,6 +43,16 @@ public class Course {
 
     @Column (length = 6)
     private LocalDateTime updatedAt;
-    private Integer categoryId;
-    private String instructorId;
+
+    @ManyToOne
+    private InstructorProfile instructorProfile;
+
+    @ManyToOne
+    private Category category;
+
+    @OneToMany(mappedBy = "course")
+    private List<Video> videos;
+
+    @OneToMany(mappedBy = "course")
+    private List<Enrollment> enrollments;
 }
